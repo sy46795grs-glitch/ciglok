@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ciglok.github.io/sitemap.xml

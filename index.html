@@ -1,204 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciglok Çiğ Köfte Berlin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ciglok, Çiğ Köfte und Lokma in Berlin</title>
 <meta name="description" content="Ciglok, Çiğ Köfte und Lokma in der Badstraße 37A, 13357 Berlin. Täglich 10 bis 21 Uhr. Telefon 030 83034846.">
-<meta name="theme-color" content="#140907">
+<meta name="theme-color" content="#120706">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://ciglok.github.io/">
 <meta property="og:title" content="Ciglok, Çiğ Köfte und Lokma in Berlin">
 <meta property="og:description" content="Badstraße 37A, 13357 Berlin. Täglich 10 bis 21 Uhr.">
-<meta property="og:image" content="https://sy46795grs-glitch.github.io/ciglok/og.jpg">
+<meta property="og:image" content="https://ciglok.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ciglok, Çiğ Köfte und Lokma in der Badstraße 37A, Berlin">
+<meta property="og:site_name" content="Ciglok">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ciglok.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js');setTimeout(()=>document.documentElement.classList.add('ready'),2500)</script>
+<link rel="preload" href="fonts/texturina.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="seite.css">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Cigköfte Berlin – Ciglok","telephone":"+49 30 83034846","address":{"@type":"PostalAddress","streetAddress":"Badstraße 37A","postalCode":"13357","addressLocality":"Berlin","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":52.5532638,"longitude":13.3786216},"paymentAccepted":"Cash","sameAs":["https://www.instagram.com/cig_lok/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"21:00"}]}</script>
 </head>
 <body>
-<a class="skip" href="#inhalt" data-t="skip">Zum Inhalt</a>
+<a class="sprung" href="#karte" data-t="hpZ">Zur Karte</a>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="lmark" translate="no">Ciglok</div>
-</div>
-
-<header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Ciglok" translate="no">Ciglok</a>
-  <div class="langs" role="group" aria-label="Sprache, Dil, Language">
-    <button type="button" data-lang="de" aria-label="DE, Deutsch">DE</button>
-    <button type="button" data-lang="tr" aria-label="TR, Türkçe">TR</button>
-    <button type="button" data-lang="en" aria-label="EN, English">EN</button>
+<header class="kopf" id="kopf">
+  <button type="button" id="ton" class="ton" data-an="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5v5h3.4L12 19V5L7.4 9.5z" fill="currentColor"/><path class="welle" d="M15 8.6a5 5 0 0 1 0 6.8M17.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="stumm" d="M15.5 9.2l5 5.6M20.5 9.2l-5 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="tonT">Mit Ton erleben</span></button>
+  <div class="sprachen" role="group" aria-label="Sprache, Dil, Language">
+    <button type="button" data-lang="de" aria-pressed="true" aria-label="DE, Deutsch">DE</button>
+    <button type="button" data-lang="tr" aria-pressed="false" aria-label="TR, Türkçe">TR</button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="EN, English">EN</button>
   </div>
-  <a class="pill" href="tel:+493083034846"><span class="pnum">030 83034846</span><span class="pcall" data-t="call">Anrufen</span></a>
 </header>
-<noscript><p class="src" style="padding:84px var(--pad) 0">Türkçe ve English için JavaScript gerekir.</p></noscript>
+<noscript><p class="ohne"><span lang="tr">Türkçe için JavaScript’i açın.</span> <span lang="en">For English, please turn on JavaScript.</span></p></noscript>
 
 <main>
-<section class="hero t-night" id="top">
-  <div class="hmedia">
-    <picture>
-      <source media="(min-width: 900px) and (orientation: landscape)" type="image/webp" srcset="img/hero-wide-1600.webp 1600w, img/hero-wide-2400.webp 2400w" sizes="100vw">
-      <img id="himg" data-alt="altHero" src="img/hero-800.webp" srcset="img/hero-800.webp 800w, img/hero-1400.webp 1400w" sizes="100vw" width="800" height="1200" alt="Çiğ Köfte mit Zitrone und frischem Grün, Symbolbild" fetchpriority="high">
-    </picture>
+<section data-tropfen="rot" class="start" id="start">
+  <div class="startwort">
+    <h1 class="marke" translate="no" aria-label="Ciglok"><span aria-hidden="true">C<span class="i"><b>i</b><svg viewBox="-10 -23 20 34"><path d="M0-23C3.5-13 10-7.5 10 0A10 10 0 0 1-10 0C-10-7.5-3.5-13 0-23Z"/></svg></span>glok</span></h1>
+    <p class="unter" data-t="hsub">Çiğ Köfte und Lokma. Badstraße 37A, täglich 10 bis 21 Uhr.</p>
+    <p class="status" hidden><i></i><span></span></p>
   </div>
-  <div class="hshade"></div>
-  <span class="tag htag" data-t="stock">Symbolbild</span>
-  <div class="badge" id="badge" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-      <g id="spin"><text><textPath href="#circ" textLength="496" id="badgeT">Çiğ Köfte ✺ Lokma ✺ Çiğ Köfte ✺ Lokma ✺ </textPath></text></g>
-      <text class="bnum" x="100" y="112" text-anchor="middle" id="badgeN">4,7</text>
-      <text class="bsub" x="100" y="134" text-anchor="middle">Google</text>
-    </svg>
-  </div>
-  <div class="hcopy">
-    <h1 class="htitle" translate="no"><span class="sr">Ciglok</span><span id="htitle" aria-hidden="true">Ciglok</span></h1>
-    <p class="hsub" data-in data-t="hsub">Çiğ Köfte und Lokma. Badstraße&nbsp;37A, täglich 10 bis 21&nbsp;Uhr.</p>
-    <div class="hcta" data-in>
-      <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&destination=Badstra%C3%9Fe+37A%2C+13357+Berlin" data-t="route">Route planen</a>
-      <a class="btn line" href="#besuch" data-t="hours">Öffnungszeiten</a>
-    </div>
+  <img class="koefte" data-alt="altK" src="img/teller-828.webp" srcset="img/teller-828.webp 828w, img/teller-1400.webp 1400w" sizes="(min-width: 60rem) 64vw, 130vw" width="1400" height="1632" alt="Teller mit Çiğ Köfte, von Hand geformt, mit scharfer Soße, Salat und Zitrone" fetchpriority="high">
+</section>
+
+<section data-tropfen="rot" class="stadt urfa" id="urfa">
+  <figure><picture><source media="(min-width: 60rem), (max-height: 30rem) and (orientation: landscape)" srcset="img/urfa-goel-breit-1280.webp 1280w, img/urfa-goel-breit-2200.webp 2200w" sizes="100vw"><img data-alt="altG" src="img/urfa-goel-780.webp" srcset="img/urfa-goel-780.webp 780w, img/urfa-goel-1320.webp 1320w" sizes="100vw" width="1320" height="3325" alt="Balıklıgöl in Şanlıurfa zur goldenen Stunde: Steinbögen, Kuppeln und Minarett spiegeln sich im Wasser" loading="lazy"></picture>
+    <figcaption><h2 lang="tr" translate="no">Urfa</h2><p data-t="scharf">scharf</p></figcaption></figure>
+  <div class="satz"><p data-t="urfaT">Aus Şanlıurfa kommt Çiğ Köfte: Bulgur, Isot und viel Geduld beim Kneten. Unser Wrap ist vegan.</p></div>
+</section>
+
+<div class="weg" aria-hidden="true"></div>
+
+<section data-tropfen="gold" class="stadt izmir" id="izmir">
+  <div class="bahn" id="bahn"><figure><img data-alt="altI" src="img/izmir-720.webp" srcset="img/izmir-720.webp 720w, img/izmir-1433.webp 1433w" sizes="(min-width: 60rem) 56vw, 100vw" width="1433" height="2305" alt="İzmir zur blauen Stunde: der beleuchtete Uhrturm, darüber Tauben" loading="lazy">
+    <figcaption><h2 lang="tr" translate="no">İzmir</h2><p data-t="suess">süß</p></figcaption><canvas id="weben" aria-hidden="true"></canvas></figure></div>
+  <div class="satz">
+    <p data-t="izmirT">İzmir ist berühmt für Lokma. Als Dank oder zum Gedenken verteilt man sie frisch an Nachbarn und Vorbeigehende.</p>
   </div>
 </section>
 
-<section class="say sheet t-paper" id="inhalt">
-  <div class="wrap">
-    <p class="saytext" id="saytext">Cig wie Çiğ Köfte, Lok wie Lokma. Erst scharf, dann süß, beides hausgemacht, an der Badstraße in Berlin.</p>
-    <p class="sayrate" data-t="rate"><b>4,7 von 5</b> bei Google, aus 136 Bewertungen. Stand 4. November 2026.</p>
-  </div>
-  <div class="band" aria-hidden="true"><div class="bandin" id="band"><span>Çiğ Köfte</span><span>Lokma</span><span>Sweet &amp; Spicy</span><span>Badstraße 37A</span><span>Berlin</span><span>Çiğ Köfte</span><span>Lokma</span><span>Sweet &amp; Spicy</span><span>Badstraße 37A</span><span>Berlin</span><span>Çiğ Köfte</span><span>Lokma</span><span>Sweet &amp; Spicy</span><span>Badstraße 37A</span><span>Berlin</span><span>Çiğ Köfte</span><span>Lokma</span><span>Sweet &amp; Spicy</span><span>Badstraße 37A</span><span>Berlin</span></div></div>
+<section data-tropfen="gold" class="sirup" id="lokma">
+  <video id="lokmafilm" data-label="altL" aria-label="Goldbrauner Lokma-Ring in Nahaufnahme, Sirup läuft langsam darüber" poster="img/lokma-nah.webp" width="1072" height="1342" muted loop playsinline preload="none"><source src="img/lokma-nah.mp4" type="video/mp4"></video>
+  <div><h2 data-t="lokH">Und danach etwas Süßes</h2>
+  <p data-t="lokP">İzmir Lokması, goldbraun frittiert, in Sirup getaucht.</p></div>
 </section>
 
-<section class="split t-paper" id="split">
-  <div class="sstage" id="sstage">
-    <figure class="half cig" id="hcig">
-      <img data-alt="altTray" src="img/tablett-800.webp" srcset="img/tablett-800.webp 800w, img/tablett-1400.webp 1400w" sizes="(min-width: 800px) 50vw, 100vw" width="800" height="1289" alt="Tablett mit Çiğ Köfte, Salat und Zitrone, Symbolbild" loading="lazy">
-      <figcaption><b>Cig</b> <span data-t="cigCap">wie Çiğ Köfte. Scharf und hausgemacht.</span></figcaption>
-    </figure>
-    <figure class="half lok" id="hlok">
-      <img data-alt="altLokma" src="img/lokma-800.webp" srcset="img/lokma-800.webp 800w, img/lokma-1400.webp 1400w" sizes="(min-width: 800px) 50vw, 100vw" width="800" height="1200" alt="Glasierte Lokma-Ringe mit gehackten Nüssen, Symbolbild" loading="lazy">
-      <figcaption><b>Lok</b> <span data-t="lokCap">wie Lokma. Süß und hausgemacht.</span></figcaption>
-    </figure>
-    <div class="sword" id="sword" aria-hidden="true" translate="no"><span id="wcig">Cig</span><span id="wlok">lok</span></div>
-    <span class="tag" data-t="stock">Symbolbild</span>
+<section data-tropfen="kupfer" class="hoehepunkt" id="hoehepunkt" aria-labelledby="hpH">
+  <div class="buehne" id="buehne">
+    <img class="laden" data-alt="altS" src="img/laden-720.webp" srcset="img/laden-720.webp 720w, img/laden-1060.webp 1060w" sizes="(min-width: 60rem) 60vw, 100vw" width="1060" height="1272" alt="Der Laden in der Badstraße bei Nacht, mit beleuchtetem Schild und zwei Schaufenstern" loading="lazy">
+    <canvas id="szene" role="img" data-label="altF" aria-label="Links oben Çiğ Köfte, rechts oben ein Lokma-Ring: Ein roter und ein goldener Tropfen fallen, treffen sich und werden zu einem kupferfarbenen Tropfen"></canvas>
+    <img class="ruhetropfen" data-alt="altV" src="img/verschmelzung-ruhig.webp" width="720" height="1557" alt="Roter und goldener Tropfen sind zu einem verschmolzen, darin drehen sich beide Farben, dahinter Urfa und İzmir" loading="lazy">
+    <div class="auftakt" id="auftakt"><h2 id="hpH" data-t="hpH">Scharf trifft süß</h2><p class="nurlive" data-t="hpP">Scroll langsam und bring die Tropfen zusammen.</p></div>
+    <div class="ankunft" id="ankunft"><p class="marke" translate="no" aria-label="Ciglok" role="img"><span aria-hidden="true">C<span class="i"><b>i</b><svg viewBox="-10 -23 20 34"><path d="M0-23C3.5-13 10-7.5 10 0A10 10 0 0 1-10 0C-10-7.5-3.5-13 0-23Z"/></svg></span>glok</span></p><p>Badstraße 37A, Berlin</p></div>
   </div>
 </section>
 
-<section class="story sheet t-night" id="geschichte">
-  <div class="wrap">
-    <h2 class="mh"><span data-t="storyH">Zwei Städte,<br>zwei Geschichten</span></h2>
-    <div class="sgrid">
-      <article class="city">
-        <h3 lang="tr">Şanlıurfa</h3>
-        <p data-t="urfaT">Çiğ Köfte kommt aus Şanlıurfa im Südosten der Türkei. Einer bekannten Legende nach fehlte dort das Feuerholz zum Kochen, also wurde das Fleisch roh mit Bulgur und Isot geknetet. Heute wird Çiğ Köfte im Imbiss ohne Fleisch gemacht: mit Bulgur, Gewürzen und viel Geduld beim Kneten.</p>
-      </article>
-      <article class="city sweet">
-        <h3 lang="tr">İzmir</h3>
-        <p data-t="izmirT">Lokma sind in der Türkei weit verbreitet, İzmir Lokması sind besonders bekannt. Bei einer Lokma-Spende werden frisch frittierte Lokma an Nachbarn und Vorbeigehende verteilt, als Dank oder zum Gedenken. Ein Gast schreibt, Ciglok habe ihm Lokma zum Probieren angeboten:</p>
-        <blockquote><span lang="tr" translate="no">“…bana günlük yaptıkları lokmadan ikram ettiii 🥳🥳 tadı harikaydı…”</span><span class="tl" data-t="lokQt">…man hat mir von der Lokma angeboten, die dort täglich gemacht wird. Sie schmeckte großartig…</span><cite data-t="cite">Google-Bewertung</cite></blockquote>
-      </article>
-    </div>
+<div class="sag"><p data-t="say">Cig wie Çiğ Köfte, Lok wie Lokma. Alles hausgemacht, ein Familienbetrieb in der Berliner Badstraße.</p></div>
+
+<section data-tropfen="kupfer" class="karte" id="karte" tabindex="-1">
+  <div class="tuch">
+    <h2 data-t="menuH">Die Karte</h2>
+    <ul class="gerichte">
+      <li data-m="wrap"><div class="name"><b>Çiğ Köfte Wrap</b> <small>vegan</small></div><span class="preis">5 €</span></li>
+      <li data-m="box500"><div class="name"><b>Çiğ Köfte Box</b> <small>500 g</small></div><span class="preis">15 €</span></li>
+      <li data-m="box1000"><div class="name"><b>Çiğ Köfte Box</b> <small>1000 g</small></div><span class="preis">25 €</span></li>
+      <li data-m="icli"><div class="name"><b>İçli Köfte</b> <small></small></div><span class="preis">2 €</span></li>
+      <li data-m="lokma" class="mehr"><div class="name"><b>İzmir Lokması</b> <small>hausgemacht</small></div>
+        <ul><li data-g="small"><small>kleine Portion</small> <span class="preis">3 €</span></li><li data-g="half"><small>halbes Paket</small> <span class="preis">8 €</span></li><li data-g="two"><small>2 Pakete</small> <span class="preis">15 €</span></li></ul></li>
+    </ul>
+    <dl class="hinweise" id="hinweise"><div><dt>Nur Barzahlung</dt><dd></dd></div><div><dt>Catering</dt><dd>Am besten telefonisch anfragen.</dd></div></dl>
+    <p class="klein" data-t="menuP">Preise vom Inhaber, Stand Dezember 2026.</p>
   </div>
 </section>
 
-<section class="steps sheet t-wine" id="steps">
-  <div class="spin" id="spinbox">
-    <div class="shead">
-      <h2 class="mh"><span data-t="stepsH">So entsteht Çiğ Köfte</span></h2>
-      <p data-t="stepsP">Vier Schritte, die zu jeder guten Çiğ Köfte gehören.</p>
-    </div>
-    <ol class="strack" id="strack" tabindex="0" aria-label="So entsteht Çiğ Köfte"><li><span class="n" aria-hidden="true">1</span><h3>Bulgur</h3><p>Feiner Bulgur ist die Grundlage. Er nimmt Würze und Farbe auf.</p></li><li><span class="n" aria-hidden="true">2</span><h3>Isot und Paprikamark</h3><p>Isot, Pul Biber, Tomaten- und Paprikamark geben Tiefe und Schärfe.</p></li><li><span class="n" aria-hidden="true">3</span><h3>Kneten</h3><p>Lange und kräftig geknetet, bis aus allem eine feste, glatte Masse wird.</p></li><li><span class="n" aria-hidden="true">4</span><h3>In der Hand gedrückt</h3><p>Jedes Stück wird in der Faust gedrückt. Daher kommen die typischen Rillen.</p></li></ol>
+<section data-tropfen="kupfer" class="stimmen" id="stimmen">
+  <h2 data-t="voicesH">Seit 2018 schreiben Gäste über Ciglok</h2>
+  <p class="note"><b data-t="num">4,7</b><span data-t="scoreL">von 5 bei Google<br>136 Bewertungen, Stand 4.11.2026</span></p>
+  <div class="zitate" id="zitate">
+    <blockquote><p lang="de">„War bestimmt schon 10 mal hier. Die çiğ köfte schmecken so lecker wie in der Türkei…“</p><p class="ueb"></p><cite>Google-Bewertung, 2019</cite></blockquote>
+    <blockquote><p lang="de">„Die Portionen sind großzügig und das Preis-Leistungs-Verhältnis top.“</p><p class="ueb"></p><cite>Google-Bewertung, 2025</cite></blockquote>
   </div>
+  <p class="klein" data-t="fine">Zitate aus öffentlichen Google-Bewertungen, im Original. Übersetzungen von uns.</p>
 </section>
 
-<section class="lokma sheet t-honey" id="lokma">
-  <div class="wrap lgrid">
-    <div class="ltext">
-      <h2 class="mh"><span data-t="lokH">Und danach etwas Süßes</span></h2>
-      <p class="lead" data-t="lokP">İzmir Lokması wird goldbraun frittiert und in Sirup getaucht. Ciglok macht sie selbst.</p>
-      <p class="src" data-t="lokSrc">Quelle: Instagram @cig_lok, Dezember 2026.</p>
-    </div>
-    <figure class="lfig" id="lfig">
-      <div class="lclip"><img data-alt="altPan" src="img/pfanne-800.webp" srcset="img/pfanne-800.webp 800w, img/pfanne-1400.webp 1400w" sizes="(min-width: 800px) 45vw, 100vw" width="800" height="1200" alt="Lokma schwimmen goldbraun im heißen Öl, Symbolbild" loading="lazy"></div>
-      <figcaption data-t="stock">Symbolbild</figcaption>
-    </figure>
+<section data-tropfen="kupfer" class="besuch" id="besuch">
+  <div>
+    <h2 data-t="visitH">Komm vorbei</h2>
+    <p class="adresse"><span class="z">Badstraße 37A</span><span class="z">13357 Berlin</span></p>
+    <p data-t="where">Rund 250 Meter zu Fuß vom <span class="nw">U-Bahnhof</span> Pankstraße.</p>
+    <p class="telefon"><span data-t="tel">Telefon</span> <a href="tel:+493083034846">030 83034846</a><br><a href="https://www.instagram.com/cig_lok/" rel="noopener">Instagram @cig_lok</a></p>
   </div>
-</section>
-
-<section class="menu sheet t-night" id="karte">
-  <div class="wrap">
-    <div class="mtop">
-      <h2 class="mh"><span data-t="menuH">Die Karte</span></h2>
-      <p data-t="menuP">Preise vom Inhaber, Stand Dezember 2026. Die Fotos sind Symbolbilder.</p>
-    </div>
-    <ul class="mlist" id="mlist"><li><img src="img/m-wrap.webp" width="360" height="360" alt="" loading="lazy"><span class="mn"><b>Çiğ Köfte Wrap</b><small>vegan</small></span><span class="pr">5&nbsp;€</span></li><li><img src="img/m-box500.webp" width="360" height="360" alt="" loading="lazy"><span class="mn"><b>Çiğ Köfte Box</b><small>500&nbsp;g</small></span><span class="pr">15&nbsp;€</span></li><li><img src="img/m-box1000.webp" width="360" height="360" alt="" loading="lazy"><span class="mn"><b>Çiğ Köfte Box</b><small>1000&nbsp;g</small></span><span class="pr">25&nbsp;€</span></li><li><img src="img/m-icli.webp" width="360" height="360" alt="" loading="lazy"><span class="mn"><b>İçli Köfte</b></span><span class="pr">2&nbsp;€</span></li><li class="multi"><img src="img/m-lokma.webp" width="360" height="360" alt="" loading="lazy"><span class="mn"><b>İzmir Lokması</b><small>hausgemacht</small></span><span class="pv"><span><small>kleine Portion</small><span class="pr">3&nbsp;€</span></span><span><small>halbes Paket</small><span class="pr">8&nbsp;€</span></span><span><small>2 Pakete</small><span class="pr">15&nbsp;€</span></span></span></li></ul>
-    <dl class="facts" id="facts"><div><dt>Nur Barzahlung</dt><dd>Laut coolibri.</dd></div><div><dt>Catering</dt><dd>Laut coolibri. Am besten telefonisch anfragen.</dd></div></dl>
-    <p class="src"><span data-t="priceNote">Fragen? Ruf an:</span> <a href="tel:+493083034846">030 83034846</a></p>
-  </div>
-</section>
-
-<section class="voices sheet t-wine" id="stimmen">
-  <div class="wrap">
-    <div class="vtop">
-      <div class="vscore"><b id="score">4,7</b><span data-t="scoreL">von 5 bei Google<br>136 Bewertungen, Stand 4.11.2026</span></div>
-      <h2 class="vh mh"><span data-t="voicesH">Seit 2018 schreiben Gäste über Ciglok</span></h2>
-    </div>
-    <p class="tlp" data-t="tlP">Die älteste Bewertung, die wir gefunden haben, ist von 2018.</p>
-    <div class="vlist" id="vlist"><i class="vline" id="vline"></i><blockquote><b class="yr">2018</b><div><span lang="en"><span class="q">“</span>…my mate told me how surprised he was to find the same quality cigköfte in Berlin than he was used to from Istanbul!<span class="q">”</span></span><span class="tl">…mein Freund war überrascht, in Berlin Çiğ Köfte in derselben Qualität zu finden wie in Istanbul.</span><cite>Google-Bewertung</cite></div></blockquote><blockquote><b class="yr">2019</b><div><span lang="de"><span class="q">„</span>War bestimmt schon 10 mal hier. Die çiğ köfte schmecken so lecker wie in der Türkei…<span class="q">“</span></span><cite>Google-Bewertung</cite></div></blockquote><blockquote><b class="yr">2025</b><div><span lang="de"><span class="q">„</span>Die Portionen sind großzügig und das Preis-Leistungs-Verhältnis top.<span class="q">“</span></span><cite>Google-Bewertung</cite></div></blockquote></div>
-    <p class="fine" data-t="fine">Zitate aus öffentlichen Google-Bewertungen, im Original. Übersetzungen von uns.</p>
-  </div>
-</section>
-
-<section class="love t-night" id="liebe">
-  <img data-alt="altTable" src="img/runde-800.webp" srcset="img/runde-800.webp 800w, img/runde-1400.webp 1400w" sizes="100vw" width="800" height="1200" alt="Çiğ Köfte auf einem Tisch zum Teilen, Symbolbild" loading="lazy">
-  <blockquote class="wrap"><p lang="de" id="loveq" translate="no">„Familien betrieb mit liebe🤍“</p><span class="tl" data-t="loveT"></span><cite data-t="loveC">Google-Bewertung, 2025</cite></blockquote>
-  <span class="tag" data-t="stock">Symbolbild</span>
-</section>
-
-<section class="visit sheet t-night" id="besuch">
-  <div class="wrap vgrid">
-    <div>
-      <h2 class="mh"><span data-t="visitH">Komm vorbei</span></h2>
-      <div class="status" id="status"><i></i><span id="statusT"></span></div>
-      <ul class="days" id="days"><li><span>Montag</span><span>10 bis 21&nbsp;Uhr</span></li><li><span>Dienstag</span><span>10 bis 21&nbsp;Uhr</span></li><li><span>Mittwoch</span><span>10 bis 21&nbsp;Uhr</span></li><li><span>Donnerstag</span><span>10 bis 21&nbsp;Uhr</span></li><li><span>Freitag</span><span>10 bis 21&nbsp;Uhr</span></li><li><span>Samstag</span><span>10 bis 21&nbsp;Uhr</span></li><li><span>Sonntag</span><span>10 bis 21&nbsp;Uhr</span></li></ul>
-    </div>
-    <div class="where">
-      <blockquote class="wel"><p lang="de" translate="no">„Ihr seid alle Herzlich willkommen ❤️“</p><span class="tl" data-t="welT"></span><cite data-t="welC">Ciglok auf Instagram, Dezember 2026</cite></blockquote>
-      <p class="addr">Badstraße 37A<br>13357 Berlin</p>
-      <p data-t="where">Rund 250 Meter zu Fuß vom <span class="nw">U-Bahnhof</span> Pankstraße.</p>
-      <p class="tel"><span data-t="tel">Telefon</span> <a href="tel:+493083034846">030 83034846</a><br><a href="https://www.instagram.com/cig_lok/" rel="noopener">Instagram @cig_lok</a></p>
-      <div class="hcta">
-        <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&destination=Badstra%C3%9Fe+37A%2C+13357+Berlin" data-t="maps">Route planen</a>
-        <a class="btn line" href="tel:+493083034846" data-t="callNow">Anrufen</a>
-      </div>
-    </div>
+  <div>
+    <h3 data-t="hours">Öffnungszeiten</h3>
+    <p class="adresse" data-t="taeglich">Täglich 10 bis 21 Uhr</p>
+    <p class="status" hidden><i></i><span></span></p>
   </div>
 </section>
 </main>
 
-<footer class="foot sheet t-chili">
-  <div class="fbig" id="fbig" aria-hidden="true" translate="no">Ciglok</div>
-  <div class="fmeta">
-    <span data-t="foot1">Ciglok, Çiğ Köfte und Lokma, Badstraße 37A, 13357 Berlin</span>
-    <span data-t="foot">Angaben aus Google Maps (Stand 4.11.2026), coolibri und Instagram @cig_lok. Fotos: Pexels, Symbolbilder.</span>
-  </div>
+<footer class="fuss">
+  <p data-t="foot1">Ciglok, Çiğ Köfte und Lokma, Badstraße 37A, 13357 Berlin</p>
+  <p data-t="foot">Angaben aus Google Maps (Stand 4.11.2026), coolibri und Instagram @cig_lok. Barzahlung und Catering laut coolibri.</p>
+  <details><summary data-t="nachH">Bilder und Klänge</summary>
+    <p data-t="nachP">Der Laden ist unsere eigene Aufnahme. Foto Çiğ Köfte: freie Lizenz. Soße, Sirup, Tropfen und Kelim sind am Computer gestaltet. Die Bilder der Städte und der Lokma sind bearbeitet nach:</p>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:ADD09_-_Urfa.jpg" rel="noopener">ADD09 - Urfa (Balıklıgöl)</a>, Misa.stefanovic.07, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Izmir_saat_kulesi.jpg" rel="noopener">İzmir Saat Kulesi</a>, Ahmetyi1maz, CC0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Lokma_in_%C4%B0zmir.jpg" rel="noopener">Lokma in İzmir</a>, Scott Dexter, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a></li>
+    </ul>
+    <p data-t="nachSA">Unsere Bearbeitungen vom Balıklıgöl stehen ebenfalls unter CC BY-SA 4.0, die der Lokma unter CC BY-SA 2.0.</p>
+    <p data-t="nachT">Die Musik ist aus echten, freien Aufnahmen gemischt. Die frei gespielte Bağlama, in Urfa und kurz bevor sich die Tropfen berühren, ist bearbeitet nach:</p>
+    <ul>
+      <li><a href="https://freesound.org/people/xserra/sounds/115227/" rel="noopener">turkish-baglama</a>, xserra, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></li>
+      <li>freesound.org: sinewave1kHz, tomhannen, richwise, hammondman, barisbozkurt, hadescolossus, fcerim, inspire153, CC0</li>
+    </ul>
+  </details>
 </footer>
 
-<i class="prog" id="prog" aria-hidden="true"></i>
-<nav class="dock" id="dock" aria-label="Kontakt">
-  <span class="dstat" id="dstat"></span>
-  <a class="btn solid" href="tel:+493083034846" data-t="dockCall">Anrufen</a>
-  <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=Badstra%C3%9Fe+37A%2C+13357+Berlin" data-t="dockRoute">Route planen</a>
+<nav class="leiste" aria-label="Ciglok">
+  <a href="#karte" data-t="preise">Preise</a>
+  <a class="voll" href="tel:+493083034846" data-t="dockCall">Anrufen</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Badstra%C3%9Fe+37A%2C+13357+Berlin" data-t="route">Route planen</a>
 </nav>
-
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="i18n.js"></script>
-<script src="app.js"></script>
+<script src="texte.js" defer></script>
+<script src="ton.js" defer></script>
+<script src="seite.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

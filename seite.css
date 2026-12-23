@@ -1,0 +1,357 @@
+/* Ciglok, fertige Seite. Grundfassung ist die ruhige Fassung: alles steht ohne Skript, WebGL und Ton da. */
+@font-face { font-family: Texturina; font-weight: 400 700; src: url(fonts/texturina.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; src: url(fonts/alegreya-sans.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 600 700; src: url(fonts/alegreya-sans-fett.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Rueckfall; src: local("Georgia"); size-adjust: 94%; }
+/* Feste Regeln: REGELN-GESTALTUNG.md. Unter diesem Block steht keine Farbe, Größe oder Ecke mehr als Zahl. */
+:root {
+  --rot: #C7331D; --gold: #E8B04F; --ciglok: #E9682B; /* der Tropfen: Çiğ Köfte, Lokma, beide zusammen */
+  --auf-ciglok: #1A0A08;
+  --nacht: #120706; --isot: #8E1F14; --urfa-tief: #2A0E0A; --sand: #F0E2CB; --sand-leise: #C9B197; --meer: #0D3347; --meer-tief: #071C29; --honig: var(--gold); --ring-tief: #3A1C08; --buehne: #050506; --schwarz: #000; --offen: #7FC46B;
+  --linie: color-mix(in srgb, var(--sand) 22%, transparent);
+  --stufe-klein: .9375rem; --stufe-text: 1.125rem; --stufe-gross: 1.5rem; --stufe-kopf: clamp(2.125rem, 8.4vw, 4rem); --stufe-stadt: clamp(4.6rem, 25vw, 10.5rem); --stufe-name: clamp(5rem, 26vw, 13rem);
+  --ab-1: .25rem; --ab-2: .5rem; --ab-3: .75rem; --ab-4: 1rem; --ab-5: 1.5rem; --ab-6: 2.5rem; --ab-7: 4rem; --ab-8: 6rem;
+  --rund: 99px;
+  --schatten-essen: drop-shadow(0 2rem 1.8rem color-mix(in srgb, var(--schwarz) 52%, transparent)); --schatten-schrift: 0 .1rem 1.5rem color-mix(in srgb, var(--schwarz) 60%, transparent);
+  --rand: max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-left), env(safe-area-inset-right)); --kopfhoehe: 4.6rem;
+  --schau: Texturina, Rueckfall, serif; --lese: "Alegreya Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --leiste: calc(3.75rem + env(safe-area-inset-bottom));
+  --bahn-b: 1; /* Breite des İzmir-Bildes beim Weben als Vielfaches seiner Höhe (quer und Computer) */
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--nacht); -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: calc(var(--kopfhoehe) + env(safe-area-inset-top)); scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+body { margin: 0; color: var(--sand); font: var(--stufe-text)/1.5 var(--lese); font-variant-numeric: lining-nums; padding-bottom: var(--leiste); overflow-x: clip; font-synthesis: none; }
+img, svg, canvas { display: block; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+h2, h3 { font: 400 var(--stufe-kopf)/1.1 var(--schau); letter-spacing: -.01em; text-wrap: balance; }
+h3 { font-size: var(--stufe-gross); }
+p, dd { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--honig); outline-offset: 3px; border-radius: 4px; }
+section:focus { outline: none; }
+.nw { white-space: nowrap; }
+.klein { font-size: var(--stufe-klein); color: var(--sand-leise); }
+.sprung { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--sand); color: var(--auf-ciglok); padding: var(--ab-3) var(--ab-4); }
+.sprung:focus { top: 1rem; }
+
+/* Kopf: Ton links, Sprache rechts */
+.kopf { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: calc(.6rem + env(safe-area-inset-top)) var(--rand) .6rem; pointer-events: none; }
+.kopf > * { pointer-events: auto; }
+/* Text, der unter dem Kopf durchläuft, läuft weich in den Grund aus statt in Bruchstücken zwischen den Knöpfen zu stehen */
+.kopf::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(color-mix(in srgb, var(--nacht) 90%, transparent), color-mix(in srgb, var(--nacht) 64%, transparent) 58%, transparent); }
+.kopf::after { content: ""; position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .22s; background: linear-gradient(var(--nacht) 72%, transparent); }
+.kopf.dicht::after { opacity: 1; }   /* über Karte, Stimmen und Adresse: Text verschwindet ganz, bevor er die Knöpfe erreicht */
+.kopf { transition: transform .22s; }
+/* Am Höhepunkt gehört das Bild den Tropfen: Der Tonknopf zeigt nur sein Zeichen (der Name bleibt für Vorleser), die Sprachwahl tritt zurück */
+.kopf::before { transition: opacity .3s; }
+.kopf.schmal::before { opacity: 0; }   /* dort läuft kein Text unter dem Kopf durch, und das Aufleuchten soll nicht an einem dunklen Streifen enden */
+.kopf.schmal .ton { padding: 0 .75rem; }
+.kopf.schmal .ton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kopf.schmal:not(:focus-within) .sprachen { opacity: 0; visibility: hidden; }
+.kopf.weg-da { transform: translateY(-110%); }
+@media (prefers-reduced-motion: reduce) { .kopf, .kopf::before, .kopf::after { transition: none; } }
+/* Titel und Text laufen weich aus, bevor sie die Knöpfe oben erreichen (seite.js setzt --weg: so weit reicht der Kopf in den Text hinein) */
+/* kurz: Der Punkt auf dem İ steht 11 Punkte unter dem Kopf und muss voll da sein */
+.taucht { -webkit-mask: linear-gradient(transparent var(--weg), var(--schwarz) calc(var(--weg) + .7rem)); mask: linear-gradient(transparent var(--weg), var(--schwarz) calc(var(--weg) + .7rem)); }
+.ton, .sprachen { background: var(--nacht); border-radius: var(--rund); }
+.ton { display: none; white-space: nowrap; align-items: center; gap: var(--ab-2); min-height: 2.75rem; padding: 0 var(--ab-4) 0 var(--ab-3); border: 1px solid var(--linie); color: inherit; font: inherit; font-size: var(--stufe-klein); cursor: pointer; }
+.js .ton { display: inline-flex; }
+/* Aus: Lautsprecher mit Kreuz und feiner Rand. An: Wellen und oranger Rand. Gefüllt ist der Knopf nie, das bleibt „Anrufen“. */
+.ton .welle { display: none; }
+.ton[data-an="true"] { border-color: var(--ciglok); box-shadow: inset 0 0 0 1px var(--ciglok); }
+.ton[data-an="true"] .welle { display: inline; color: var(--ciglok); }
+.ton[data-an="true"] .stumm { display: none; }
+.sprachen { display: none; padding: 0 var(--ab-1); }
+.js .sprachen { display: flex; }
+.sprachen button { min-width: 2.75rem; min-height: 2.75rem; border: 0; background: none; color: var(--sand-leise); font: inherit; font-size: var(--stufe-klein); cursor: pointer; }
+.sprachen [aria-pressed="true"] { color: var(--sand); text-decoration: underline; text-decoration-color: var(--ciglok); text-decoration-thickness: 2px; text-underline-offset: .4em; }
+
+/* Name mit Tropfen als i-Punkt */
+.marke { font: 400 var(--stufe-name)/.95 var(--schau); letter-spacing: -.02em; white-space: nowrap; }
+.marke .i { position: relative; display: inline-block; }
+.marke .i::before { content: "ı"; }
+.marke .i b { position: absolute; opacity: 0; font-weight: inherit; }
+.marke svg { position: absolute; left: 50%; bottom: .6em; width: .15em; height: auto; transform: translateX(-50%); fill: var(--ciglok); overflow: visible; }
+
+/* Der rote Faden */
+.faden { position: fixed; top: 0; right: max(var(--ab-2), calc(var(--rand) / 4)); z-index: 7; pointer-events: none; color: var(--ciglok); transition: color .42s, opacity .42s; }
+.faden[data-farbe="rot"] { color: var(--rot); }
+.faden[data-farbe="gold"] { color: var(--gold); }
+.faden.weg-da { opacity: 0; }
+.faden > * { position: absolute; top: 0; left: 0; }
+.faden i { width: 2px; height: 100px; margin-left: -1px; transform-origin: 50% 0; background: linear-gradient(transparent, currentColor); }
+.faden .glanz { fill: color-mix(in srgb, var(--sand) 62%, transparent); }
+/* Der rote Tropfen hängt am echten Essen und bekommt deshalb Tiefe; Gold und Kupfer bleiben, wie sie sind (Lokma-Szene ist abgenommen) */
+.faden .tiefe { display: none; }
+.faden[data-farbe="rot"] .tiefe { display: inline; }
+.faden[data-farbe="rot"] .glanz { display: none; }
+.faden .kante, .faden .blitz { fill: none; stroke-linecap: round; stroke: color-mix(in srgb, var(--sand) 34%, transparent); stroke-width: .7; }
+.faden .blitz { stroke: color-mix(in srgb, white 88%, transparent); stroke-width: 1.15; }
+.faden .blitz-p { fill: color-mix(in srgb, white 80%, transparent); }
+.faden svg { width: 14px; height: 24px; margin: -24px 0 0 -7px; transform-origin: 50% 100%; fill: currentColor; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 60%, transparent)); }
+.faden[data-farbe="rot"] svg { filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--schwarz) 70%, transparent)); }
+.leiste a.getroffen { box-shadow: inset 0 0 0 2px var(--ciglok); }
+/* Ruhige Fassung: Der Faden läuft nicht, je Abschnitt steht ein Tropfen in dessen Farbe am Rand */
+@media (prefers-reduced-motion: reduce) {
+  .faden { display: none; }
+  [data-tropfen] { position: relative; }
+  [data-tropfen]::after { content: ""; position: absolute; top: calc(var(--kopfhoehe) + var(--ab-6)); right: var(--ab-2); z-index: 2; width: 14px; height: 24px; background: var(--ciglok); clip-path: path("M7 0C9.45 7 14 10.85 14 16.1A7 7 0 0 1 0 16.1C0 10.85 4.55 7 7 0Z"); }
+  [data-tropfen="rot"]::after { background: var(--rot); }
+  [data-tropfen="gold"]::after { background: var(--gold); }
+}
+
+/* Anfang */
+.start { min-height: calc(100svh - var(--leiste)); display: grid; grid-template: auto 1fr / minmax(0, 1fr); padding-top: calc(var(--kopfhoehe) + env(safe-area-inset-top)); overflow: clip; background: radial-gradient(90% 46% at 50% 74%, color-mix(in srgb, var(--isot) 62%, var(--nacht)), var(--nacht) 100%); }
+.startwort { padding: 0 var(--rand); text-align: center; }
+.unter { max-width: 28ch; margin: calc(var(--stufe-name) * .24) auto 0; text-wrap: balance; }
+.status { display: inline-flex; align-items: center; gap: var(--ab-2); margin-top: var(--ab-2); font-size: var(--stufe-text); color: var(--sand-leise); }
+.status[hidden] { display: none; }
+.status i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--sand-leise); }
+.status.auf i { background: var(--offen); }
+.start { position: relative; }
+.startwort { position: relative; z-index: 1; text-shadow: var(--schatten-schrift); }
+.koefte { position: absolute; inset: auto 0 0; width: 100%; height: 76%; object-fit: cover; object-position: 74% 60%; -webkit-mask: linear-gradient(transparent, var(--schwarz) 44%, var(--schwarz) 90%, transparent); mask: linear-gradient(transparent, var(--schwarz) 44%, var(--schwarz) 90%, transparent); }
+
+/* Städte */
+.stadt { position: relative; background: var(--boden); }
+.urfa { --boden: var(--urfa-tief); }
+.izmir { --boden: var(--meer-tief); }
+.stadt figure { position: relative; }
+.stadt img { width: 100%; height: min(177vw, 118svh); object-fit: cover; object-position: 50% 42%; -webkit-mask: linear-gradient(var(--schwarz) 78%, transparent); mask: linear-gradient(var(--schwarz) 78%, transparent); }
+.izmir img { object-position: 72% 60%; }
+.stadt figcaption { position: absolute; inset: 0 0 auto; padding: calc(var(--kopfhoehe) + env(safe-area-inset-top)) var(--rand) var(--ab-5); text-align: center; text-shadow: var(--schatten-schrift); }
+.stadt figure::before { content: ""; position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(color-mix(in srgb, var(--boden) 94%, transparent), color-mix(in srgb, var(--boden) 72%, transparent) 62%, transparent); z-index: 1; }
+.stadt figcaption { z-index: 2; }
+.stadt h2 { font-size: var(--stufe-stadt); line-height: 1; letter-spacing: -.02em; }
+.stadt figcaption p { font: var(--stufe-gross)/1.3 var(--schau); }
+.satz { max-width: 36rem; margin: 0 auto; padding: var(--ab-5) calc(var(--rand) + var(--ab-2)) var(--ab-5) var(--rand); }
+.satz blockquote { margin-top: var(--ab-5); padding-left: var(--ab-4); border-left: 2px solid var(--honig); }
+.ueb { color: var(--sand-leise); font-size: var(--stufe-text); margin-top: var(--ab-1); }
+.ueb:empty { display: none; }
+cite { display: block; margin-top: var(--ab-2); font-style: normal; font-size: var(--stufe-klein); color: var(--sand-leise); }
+.weg { height: calc(min(100vw, 40rem) * .7778); background: url(img/kelim-weg-864.webp) 50% 0 / min(100vw, 40rem) auto repeat-x; box-shadow: inset 0 1.2rem 1.4rem -1rem color-mix(in srgb, var(--schwarz) 60%, transparent), inset 0 -1.2rem 1.4rem -1rem color-mix(in srgb, var(--schwarz) 60%, transparent); }
+
+#weben { display: none; }
+/* Mit Skript webt der Finger Urfa in İzmir um: Das Bild von İzmir klebt, darüber liegt die Leinwand (weben.js) */
+.webt .weg { display: none; }
+/* Urfa: Balıklıgöl. Der Himmel des Fotos ist oben hoch und dunkel genug für den Namen, das Minarett beginnt darunter (pruef/ausschnitt.py) */
+.urfa figure::before { display: none; }
+.urfa img { height: min(251.9vw, 150svh); object-position: 50% 0; -webkit-mask: linear-gradient(transparent, var(--schwarz) 7%, var(--schwarz) 84%, transparent); mask: linear-gradient(transparent, var(--schwarz) 7%, var(--schwarz) 84%, transparent); }
+.webt .bahn { height: 330vh; }
+.webt .bahn figure { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: clip; }
+.webt .bahn img { height: 100%; }
+.webt #weben { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.webt .izmir { background: linear-gradient(var(--urfa-tief), var(--meer-tief) 60%); }
+.webt .bahn figcaption { opacity: 0; will-change: opacity, transform; }
+
+/* Lokma: der Film füllt den Bildschirm, der Text steht unten auf dem dunklen Auslauf */
+.sirup { position: relative; background: linear-gradient(var(--meer-tief), var(--ring-tief) 30%, var(--nacht) 78%, var(--buehne)); overflow: clip; text-align: center; }
+.sirup video { display: block; width: 100%; mix-blend-mode: lighten; /* der schwarze Filmgrund geht im Grund der Seite auf */ height: min(125.2vw, 100svh); object-fit: cover; object-position: 50% 50%; -webkit-mask: linear-gradient(transparent, var(--schwarz) 14%, var(--schwarz) 78%, transparent 91%); mask: linear-gradient(transparent, var(--schwarz) 14%, var(--schwarz) 78%, transparent 91%); }
+.sirup div { position: relative; margin-top: calc(-1 * var(--ab-6)); padding: 0 var(--rand) var(--ab-7); text-shadow: var(--schatten-schrift); }
+.sirup p { max-width: 32ch; margin: var(--ab-3) auto 0; text-wrap: balance; }
+
+/* Höhepunkt: ohne Skript ein Standbild des Ladens, mit Skript eine klebende Bühne */
+.hoehepunkt { position: relative; background: var(--buehne); }
+.buehne { position: relative; min-height: 100svh; display: grid; align-content: center; justify-items: center; overflow: clip; }
+.buehne canvas { display: none; }
+.auftakt { order: -2; padding: var(--ab-7) var(--rand) var(--ab-4); text-align: center; }
+/* Ruhige Fassung: das Standbild der Verschmelzung, darunter der Laden */
+.ruhetropfen { order: -1; width: min(100%, 34rem); height: auto; aspect-ratio: 5 / 9; object-fit: cover; object-position: 50% 0%; margin-bottom: calc(-1 * var(--ab-7)); -webkit-mask: linear-gradient(transparent, var(--schwarz) 5%, var(--schwarz) 86%, transparent); mask: linear-gradient(transparent, var(--schwarz) 5%, var(--schwarz) 86%, transparent); }
+.live .ruhetropfen { display: none; }
+.laden { width: min(100%, 44rem); aspect-ratio: 16 / 15; object-fit: cover; object-position: 50% 40%; }
+.ankunft { text-align: center; padding: var(--ab-4) var(--rand) var(--ab-7); font: var(--stufe-gross)/1.3 var(--schau); }
+.ankunft .marke { font-size: var(--stufe-stadt); margin-bottom: .18em; }
+.nurlive { display: none; }
+/* Nach der Ankunft: woher der Name kommt */
+.sag { padding: var(--ab-6) var(--rand) var(--ab-7); background: linear-gradient(var(--buehne), var(--nacht)); text-align: center; }
+/* Der Laden geht ohne Kante in den Grund der Karte über: Der Verlauf liegt schon auf dem unteren Rand der Bühne */
+.live + .sag { --saum: 26vh; position: relative; z-index: 1; margin-top: calc(-1 * var(--saum)); padding-top: calc(var(--saum) + var(--ab-6)); background: linear-gradient(transparent, color-mix(in srgb, var(--nacht) 70%, transparent) calc(var(--saum) * .6), var(--nacht) var(--saum)); pointer-events: none; }
+.live + .sag > * { pointer-events: auto; }
+.sag p { max-width: 30ch; margin: 0 auto; font: var(--stufe-gross)/1.3 var(--schau); text-wrap: balance; }
+.live .buehne { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; display: block; }
+.live.hoehepunkt { height: 460vh; }
+/* Die Szene taucht aus dem Dunkel des Lokma-Teils auf; der Schatten scrollt mit weg */
+.live.hoehepunkt::before { content: ""; position: absolute; inset: -2px 0 auto; height: 11vh; z-index: 3; pointer-events: none; background: linear-gradient(var(--buehne), color-mix(in srgb, var(--buehne) 60%, transparent) 38%, transparent); }
+@media (min-aspect-ratio: 1/1) { .live.hoehepunkt::before { height: 17vh; } }   /* quer liegt oben mehr vom Teller im Bild */
+.live .laden { visibility: hidden; position: absolute; }
+.live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .auftakt, .live .ankunft { position: absolute; inset: auto 0; padding: 0 var(--rand); opacity: 0; will-change: opacity, transform; text-shadow: var(--schatten-schrift); }
+.live .auftakt { bottom: 0; bottom: calc(100lvh - 100svh); padding-bottom: calc(var(--leiste) + 1.2rem); padding-top: var(--ab-8); }   /* die Bühne ist 100lvh hoch, zu sehen sind 100svh */
+/* Solange noch kein Bild der Folge da ist, steht schon die Überschrift auf der dunklen Bühne */
+.live:not(.da) .auftakt { opacity: 1; }
+/* Dunkler Grund hinter dem Satz, damit er auch über der hellen Stadt gut lesbar ist (gemessen: pruef/kontrast.py) */
+.live .auftakt::before { content: ""; position: absolute; inset: 0; bottom: calc(100svh - 100lvh); z-index: -1; background: linear-gradient(transparent, color-mix(in srgb, var(--buehne) 56%, transparent) 38%, color-mix(in srgb, var(--buehne) 70%, transparent)); }
+.live .ankunft { top: 11svh; }
+.live .nurlive { display: block; margin-top: var(--ab-2); }
+
+/* Ein Bild: Am Handy liegt die Leinwand des Übergangs genau auf der unteren Hälfte des Urfa-Bildes und zeigt dasselbe Stück davon. So gibt es Urfa nur einmal, und das Weben beginnt mitten im Wasser. */
+@media (max-width: 59.99rem) and (min-height: 30.01rem) {
+  .webt .urfa { margin-bottom: -100vh; margin-bottom: -100lvh; }
+  .webt .urfa img { height: 251.9vw; -webkit-mask: linear-gradient(transparent, var(--schwarz) 7%); mask: linear-gradient(transparent, var(--schwarz) 7%); }
+  .urfa figure { padding-top: var(--ab-6); }   /* mit und ohne Weben gleich: sonst rückt das Bild um 40 Punkte, wenn das Weben beim ersten Scrollen dazukommt */
+  .webt .urfa figure::before { display: none; }
+  .webt .urfa figcaption { padding-top: var(--ab-4); }
+  .webt .urfa .satz { position: absolute; inset: calc(var(--ab-4) + var(--stufe-stadt) + var(--stufe-gross) * 1.3 + var(--ab-3)) 0 auto; z-index: 2; padding-block: 0; max-width: 34ch; text-align: center; text-wrap: balance; text-shadow: var(--schatten-schrift); }
+  .webt .bahn { height: 300vh; }
+  .izmir .satz { max-width: 38ch; text-align: center; text-wrap: balance; padding-inline: var(--rand); }
+}
+
+/* Karte: liegt auf dem Kelim */
+.js .karte:not(.nah), .js .fuss:not(.nah)::before { background-image: none; }
+.karte { position: relative; padding: clamp(2.6rem, 11vw, 7rem) clamp(.9rem, 5vw, 5rem); background: url(img/kelim-urfa-864.webp) 50% 0 / min(100vw, 40rem) auto; }
+.tuch { max-width: 46rem; margin: 0 auto; padding: clamp(1.8rem, 6vw, 4rem) clamp(1.15rem, 5vw, 4rem); background: var(--nacht); box-shadow: 0 0 0 1px color-mix(in srgb, var(--schwarz) 50%, transparent), 0 1.4rem 2.6rem color-mix(in srgb, var(--schwarz) 50%, transparent); }
+.gerichte { margin-top: var(--ab-5); }
+.gerichte > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ab-4); padding: var(--ab-4) 0; border-top: 1px solid var(--linie); }
+.name b { font: 400 var(--stufe-gross)/1.2 var(--schau); }
+.gerichte small { font-size: var(--stufe-text); color: var(--sand-leise); white-space: nowrap; margin-left: var(--ab-2); }
+.preis { min-width: 4.2ch; text-align: right; font: 700 var(--stufe-gross)/1 var(--lese); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--sand); }
+.gerichte .mehr { display: block; border-bottom: 1px solid var(--linie); }
+.mehr ul { margin-top: var(--ab-2); }
+.mehr li small { margin-left: 0; }
+.mehr li { display: flex; justify-content: space-between; align-items: baseline; padding: var(--ab-2) 0; }
+.hinweise { display: grid; gap: var(--ab-3); margin: var(--ab-5) 0 var(--ab-4); }
+.hinweise dt { font-weight: 600; }
+.hinweise dd { color: var(--sand-leise); }
+.hinweise dd:empty { display: none; }
+
+/* Stimmen */
+.stimmen { max-width: 70rem; margin: 0 auto; padding: var(--ab-7) var(--rand) var(--ab-7); }
+.note { display: flex; align-items: center; gap: var(--ab-4); margin: var(--ab-5) 0 var(--ab-6); }
+.note b { font: 400 var(--stufe-kopf)/1 var(--schau); color: var(--honig); }
+.zitate { display: grid; gap: var(--ab-6); margin-bottom: var(--ab-6); }
+.zitate p:first-child { font: var(--stufe-gross)/1.35 var(--schau); }
+
+/* Besuch */
+.besuch { background: linear-gradient(var(--nacht), var(--urfa-tief)); padding: var(--ab-7) var(--rand) var(--ab-8); display: grid; gap: var(--ab-6); }
+.besuch > div { width: 100%; max-width: 34rem; }
+.adresse .z { display: block; }   /* jede Zeile der Adresse blendet für sich aus (seite.js, zeilen) */
+.adresse { font: var(--stufe-gross)/1.3 var(--schau); margin: var(--ab-4) 0 var(--ab-3); }
+.telefon { margin-top: var(--ab-4); }
+.knopf { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 var(--ab-5); border-radius: var(--rund); border: 1px solid var(--linie); text-decoration: none; white-space: nowrap; }
+.voll { background: var(--ciglok); color: var(--auf-ciglok); border-color: transparent; font-weight: 600; }
+.fuss { padding: 0 var(--rand) var(--ab-6); font-size: var(--stufe-klein); color: var(--sand-leise); background: var(--urfa-tief); }
+.fuss::before { content: ""; display: block; height: 3.6rem; margin: 0 calc(var(--rand) * -1) 1.8rem; background: url(img/kelim-kante-864.webp) 50% 0 / auto 100% repeat-x; }
+.fuss p { max-width: 70ch; margin-top: var(--ab-2); }
+.fuss summary { padding: var(--ab-3) 0; cursor: pointer; }
+
+/* Leiste: Preise, Anrufen, Route von jeder Stelle aus */
+.leiste { position: fixed; inset: auto 0 0; z-index: 6; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--ab-2); padding: .5rem .6rem calc(.5rem + env(safe-area-inset-bottom)); background: var(--nacht); border-top: 1px solid var(--linie); }
+.leiste a { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; border-radius: var(--rund); text-decoration: none; font-size: var(--stufe-klein); white-space: nowrap; }
+
+@media (hover: hover) {
+  .leiste a:not(.voll):hover, .knopf:not(.voll):hover { background: color-mix(in srgb, var(--sand) 12%, transparent); }
+  .voll:hover { background: color-mix(in srgb, var(--ciglok) 86%, var(--sand)); }
+}
+
+/* Sehr schmal: Kopf enger */
+@media (max-width: 23rem) { .kopf { padding-inline: var(--ab-2); } .ton { padding: 0 var(--ab-3) 0 var(--ab-2); font-size: var(--stufe-klein); } .kopf { gap: var(--ab-1); } .sprachen { padding: 0; } }
+
+/* Flach (Handy quer, starker Zoom): Text neben Bild, Kopf bleibt nicht stehen. Die Leiste steht schmal am rechten Rand, so verdeckt sie weder die Köfte noch die Tropfen. */
+@media (max-height: 30rem) {
+  :root { --stufe-name: min(17vw, 34vh); --stufe-stadt: min(17vw, 30vh); }
+  .kopf { position: absolute; }
+  .kopf:has(.ton[data-an="true"]) { position: fixed; }   /* solange Ton läuft, bleibt der Schalter in Sicht */
+  .start { grid-template: 1fr / minmax(0, 1fr); align-items: center; }
+  .startwort { text-align: left; max-width: 52%; }
+  .unter { margin-inline: 0; }
+  .koefte { inset: 0 0 0 auto; width: 62%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, var(--schwarz) 46%); mask: linear-gradient(90deg, transparent, var(--schwarz) 46%); }
+  .stadt img { height: 130vh; }
+}
+@media (max-height: 30rem) and (orientation: landscape) and (max-width: 79.99rem) {
+  :root { --leiste: 0rem; --spalte: calc(7.6rem + env(safe-area-inset-right)); --bahn-b: .8; }
+  body { padding-right: var(--spalte); }
+  .kopf { right: var(--spalte); }
+  .faden { right: calc(var(--spalte) + var(--ab-4)); }
+  .leiste { inset: 0 0 0 auto; width: var(--spalte); grid-template: repeat(3, auto) / 1fr; align-content: center; gap: var(--ab-3); padding: var(--ab-2) calc(var(--ab-2) + env(safe-area-inset-right)) var(--ab-2) var(--ab-2); border-top: 0; border-left: 1px solid var(--linie); }
+  .stadt figcaption { text-align: left; }   /* neben Minarett und Uhrturm, nicht darauf */
+  /* Die Stadtbilder stehen hoch am rechten Rand: Minarettspitze und Wasser, Turmspitze, Uhr und Meer sind im Bild (pruef/ausschnitt.py) */
+  .stadt img { height: 150vh; width: min(100%, 100vh); margin-left: auto; -webkit-mask: linear-gradient(90deg, transparent, var(--schwarz) 30%), linear-gradient(var(--schwarz) 78%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, var(--schwarz) 30%) intersect, linear-gradient(var(--schwarz) 78%, transparent); }
+  .stadt figure::before { display: none; }
+  .urfa img { object-position: 50% 37%; }
+  .ruhetropfen { width: auto; height: 150vh; }
+  .sirup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; text-align: left; }
+  .sirup video { order: 2; height: 124vh; -webkit-mask: linear-gradient(90deg, transparent, var(--schwarz) 9%), linear-gradient(transparent, var(--schwarz) 12%, var(--schwarz) 86%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, var(--schwarz) 9%) intersect, linear-gradient(transparent, var(--schwarz) 12%, var(--schwarz) 86%, transparent); }
+  .sirup div { margin: 0; padding-block: 0; }
+  .sirup p { margin-inline: 0; }
+  .sirup h2 { font-size: 1.75rem; }
+  .live .auftakt { padding-bottom: var(--ab-4); }
+  .live .ankunft { inset: 8svh 50% auto 0; text-align: left; }
+  .live .ankunft .marke { font-size: var(--stufe-kopf); }   /* so endet der Name vor dem Leuchtschild (pruef/quer.py) */
+}
+.fuss li a { display: inline-block; padding-block: var(--ab-3); }
+.telefon a { display: inline-flex; align-items: center; min-height: 2.875rem; }   /* 46 Punkte, ohne Überlappung mit der Zeile darunter */
+.fuss summary { padding-block: var(--ab-3); }
+.ohne { position: absolute; top: 0; right: 0; left: 0; padding: var(--ab-3) var(--rand); font-size: var(--stufe-klein); text-align: center; color: var(--sand-leise); }
+
+/* Breit: Text neben Bild */
+@media (min-width: 60rem) {
+  .start { grid-template: 1fr / minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-top: 0; min-height: 100svh; background: radial-gradient(46% 70% at 72% 52%, color-mix(in srgb, var(--isot) 62%, var(--nacht)), var(--nacht) 100%); }
+  .startwort { text-align: left; padding-right: 0; }
+  .unter { margin-inline: 0; font-size: var(--stufe-gross); }
+  .koefte { inset: 0 0 0 auto; width: 64vw; height: 100%; object-position: 50% 62%; -webkit-mask: linear-gradient(90deg, transparent, var(--schwarz) 46%); mask: linear-gradient(90deg, transparent, var(--schwarz) 46%); }
+  .stadt { display: grid; grid-template-columns: 56fr 44fr; align-items: center; }
+  .stadt img { height: 100vh; -webkit-mask: linear-gradient(90deg, var(--schwarz) 72%, transparent); mask: linear-gradient(90deg, var(--schwarz) 72%, transparent); }
+  .stadt figcaption { padding-top: 4.5vh; }
+  .stadt figcaption p { font-size: var(--stufe-kopf); }   /* „scharf“ und „süß“ gehen neben dem großen Namen nicht unter */
+  .urfa img { object-position: 84% 0; }   /* ohne Weben: Kuppeln und Minarett im Bild */
+  .izmir img { object-position: 72% 82%; }
+  .satz { padding: var(--ab-7) var(--rand); }
+  .izmir .satz { margin-inline: 0; }   /* bündig mit dem Stadtnamen */
+  .izmir .bahn { order: 2; }   /* das Rasterkind ist die Bahn, nicht das Bild darin: sonst stand İzmir links mit harter Kante */
+  .izmir figcaption { text-align: left; padding-left: 6vw; }
+  .izmir { grid-template-columns: 44fr 56fr; }
+  .izmir img { -webkit-mask: linear-gradient(270deg, var(--schwarz) 72%, transparent); mask: linear-gradient(270deg, var(--schwarz) 72%, transparent); }
+  /* Der Wechsel Urfa–İzmir füllt den ganzen Bildschirm; die Lage steht genauso in seite.js (lageI) */
+  .webt .izmir { display: block; }
+  .webt .bahn img { object-position: 50% 73%; }
+  .webt .bahn figcaption { padding-left: var(--rand); }
+  .webt .bahn figure::before { height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--boden) 80%, transparent), transparent 52%); }
+  .weg { height: 27rem; }
+  .buehne { grid-template-columns: 1fr 1fr; align-items: center; }
+  .auftakt { grid-column: 1 / -1; }
+  .laden { grid-column: 2; }
+  .ruhetropfen { grid-column: 1; width: auto; height: min(88vh, 61rem); margin-bottom: 0; -webkit-mask: linear-gradient(transparent, var(--schwarz) 5%, var(--schwarz) 86%, transparent), linear-gradient(90deg, transparent, var(--schwarz) 16%, var(--schwarz) 84%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, var(--schwarz) 5%, var(--schwarz) 86%, transparent) intersect, linear-gradient(90deg, transparent, var(--schwarz) 16%, var(--schwarz) 84%, transparent); }
+  .hoehepunkt:not(.live) .ankunft { grid-column: 1 / -1; }
+  .live .ankunft { inset: 32vh 50% auto 0; text-align: left; }
+  .live .auftakt { padding-bottom: 14vh; }
+  .sirup { display: grid; grid-template-columns: 44fr 56fr; align-items: center; text-align: left; }
+  .sirup video { order: 2; height: 100vh; -webkit-mask: linear-gradient(90deg, transparent, var(--schwarz) 9%), linear-gradient(transparent, var(--schwarz) 12%, var(--schwarz) 86%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, var(--schwarz) 9%) intersect, linear-gradient(transparent, var(--schwarz) 12%, var(--schwarz) 86%, transparent); }
+  .sirup div { margin: 0; padding-block: 0; }
+  .sirup p { margin-inline: 0; }
+  .zitate { grid-template-columns: repeat(2, 1fr); gap: var(--ab-6); }
+  .besuch { grid-template-columns: 1fr 1fr; padding-block: var(--ab-8); justify-items: center; }
+  .hinweise { grid-template-columns: 1fr 1fr; }
+}
+/* Quer und Computer: İzmir steht als hohes Bild rechts und läuft links in den Grund aus (genauso in weben.js, garnI). Kelim und Urfa gehen über die ganze Breite. */
+@media (min-width: 60rem), (max-height: 30rem) and (orientation: landscape) and (max-width: 79.99rem) {
+  /* Ein Bild auch hier: Es füllt den ganzen Bildschirm, beim Scrollen gleitet man in die Spiegelung, und genau dort beginnt die Leinwand zu weben (Maße wie in weben.js: cover, 84 % / unten) */
+  .webt .urfa { display: block; margin-bottom: -100vh; }
+  .webt .urfa img { width: 100%; height: auto; aspect-ratio: 2200 / 2003; min-height: 100vh; object-position: 84% 100%; -webkit-mask: none; mask: none; }
+  .webt .urfa figure::before { display: none; }
+  .webt .urfa figcaption { z-index: 2; padding: 9vh 0 0 var(--rand); text-align: left; }
+  .webt .urfa .satz { position: absolute; left: 44vw; top: 13vh; z-index: 2; margin: 0; padding: 0; max-width: 27ch; text-shadow: var(--schatten-schrift); }
+  .webt .bahn img { left: auto; right: 0; width: min(100%, calc((100vh - var(--leiste)) * var(--bahn-b))); height: calc(100% - var(--leiste)); margin-left: auto; }
+  .webt .bahn img { -webkit-mask: linear-gradient(90deg, transparent 16%, var(--schwarz) 38%), linear-gradient(var(--schwarz) 90%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 16%, var(--schwarz) 38%) intersect, linear-gradient(var(--schwarz) 90%, transparent); }
+  .webt #weben { height: calc(100% - var(--leiste)); }
+}
+@media (max-height: 30rem) and (orientation: landscape) and (max-width: 79.99rem) { .webt .urfa .satz { left: 35vw; max-width: 24ch; } }   /* zwischen Name und Minarett */
+/* Am Computer stehen die drei Knöpfe schmal übereinander im rechten Rand, neben den Textspalten: so verdecken sie weder Preise noch Zitate noch Zeiten. „Route planen“ steht oben, dort landet der Tropfen. */
+@media (min-width: 80rem) {
+  :root { --leiste: 0rem; }
+  .leiste { left: auto; right: var(--ab-4); bottom: var(--ab-4); grid-template: repeat(3, auto) / 1fr; padding: 0; background: none; border: 0; }
+  .leiste a { padding: 0 var(--ab-4); }
+  .leiste a:not(.voll) { background: var(--nacht); border: 1px solid var(--linie); }
+  .leiste a:last-child { order: -1; }
+  .besuch { justify-items: start; }
+  .urfa .satz { padding-right: calc(var(--rand) + var(--ab-8)); }
+  body { padding-bottom: 0; }
+  .fuss { padding-bottom: var(--ab-8); }
+  .tuch { margin-left: 0; }
+  .karte { padding-inline: var(--rand); }
+}
+@media (prefers-reduced-motion: no-preference) { .knopf, .leiste a, .ton { transition: background-color .22s; } }
+
+/* Texturina hat Ziffern mit Unterlängen; mit lining-nums stehen „37A“, „4,7“ und „2018“ auf der Zeile. Steht am Ende, weil jede Kurzform „font“ den Wert zurücksetzt. */
+h2, h3, .adresse, .ankunft, .note b, .zitate p, .zitate p:first-child, .name b, .stadt figcaption p, .sag p { font-variant-numeric: lining-nums; }
